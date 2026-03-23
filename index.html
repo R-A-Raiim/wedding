@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кыз узатуу</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Playfair Display', serif;
+  background:#0f0f0f;
+  color:#fff;
+  text-align:center;
+}
+
+/* Язык */
+.lang {
+  position:fixed;
+  top:10px;
+  right:10px;
+}
+.lang button {
+  margin:5px;
+  padding:6px 12px;
+  border:none;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero {
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc') center/cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background-color:rgba(0,0,0,0.6);
+  background-blend-mode:darken;
+}
+
+.gold { color:#d4af37; }
+
+.section { padding:60px 20px; }
+
+.card {
+  background:#1a1a1a;
+  padding:25px;
+  margin:20px auto;
+  max-width:400px;
+  border-radius:15px;
+  border:1px solid #d4af37;
+}
+
+/* форма */
+input, select {
+  width:80%;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+}
+
+button {
+  background:#d4af37;
+  color:black;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* таймер */
+.timer { font-size:20px; }
+
+/* фото */
+.gallery img {
+  width:90%;
+  max-width:300px;
+  margin:10px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+#lightbox {
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background:rgba(0,0,0,0.9);
+}
+#lightbox img { max-width:90%; }
+
+/* карта */
+iframe {
+  width:100%;
+  height:300px;
+  border:none;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- язык -->
+<div class="lang">
+  <button onclick="setLang('kg')">KG</button>
+  <button onclick="setLang('ru')">RU</button>
+</div>
+
+<!-- главный экран -->
+<div class="hero">
+  <h1 class="gold">Аселя</h1>
+  <p class="kg">Кыз узатуу</p>
+  <p class="ru" style="display:none;">Проводы невесты</p>
+
+  <p id="guest"></p>
+</div>
+
+<!-- приглашение -->
+<div class="section">
+  <div class="card">
+    <p class="kg">Сиздерди биздин кыз узатуу тоюбузга чакырабыз</p>
+    <p class="ru" style="display:none;">Приглашаем вас на наш свадебный вечер</p>
+  </div>
+</div>
+
+<!-- дата -->
+<div class="section">
+  <div class="card">
+    <h2>10-июль 2026</h2>
+    <p>18:00</p>
+    <div class="timer" id="timer"></div>
+  </div>
+</div>
+
+<!-- карта -->
+<div class="section">
+  <div class="card">
+    <h2>Локация</h2>
+    <iframe src="https://go.2gis.com/5DecL"></iframe>
+  </div>
+</div>
+
+<!-- галерея -->
+<div class="section gallery">
+  <img src="https://images.unsplash.com/photo-1519741497674-611481863552" onclick="openImg(this)">
+  <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486" onclick="openImg(this)">
+</div>
+
+<!-- форма -->
+<div class="section">
+  <div class="card">
+    <h2>Катталуу</h2>
+
+    <form action="https://formspree.io/f/xreywkdy" method="POST">
+
+      <input type="text" name="name" placeholder="Атыңыз" required><br><br>
+
+      <select name="willcome">
+        <option>Келем</option>
+        <option>Келбеймин</option>
+      </select><br><br>
+
+      <input type="number" name="guests" placeholder="Канча адам"><br><br>
+
+      <button type="submit">Жөнөтүү</button>
+
+    </form>
+
+  </div>
+</div>
+
+<!-- фото просмотр -->
+<div id="lightbox" onclick="closeImg()">
+  <img id="lightbox-img">
+</div>
+
+<script>
+/* язык */
+function setLang(lang){
+  document.querySelectorAll('.kg').forEach(el => el.style.display = lang==='kg'?'block':'none');
+  document.querySelectorAll('.ru').forEach(el => el.style.display = lang==='ru'?'block':'none');
+}
+
+/* таймер */
+const date = new Date("July 10, 2026 18:00:00").getTime();
+setInterval(()=>{
+  const now = new Date().getTime();
+  const diff = date - now;
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const m = Math.floor((diff%(1000*60*60))/(1000*60));
+  document.getElementById("timer").innerHTML = d+" күн "+h+" саат "+m+" мин";
+},1000);
+
+/* фото */
+function openImg(img){
+  document.getElementById("lightbox").style.display="flex";
+  document.getElementById("lightbox-img").src=img.src;
+}
+function closeImg(){
+  document.getElementById("lightbox").style.display="none";
+}
+
+/* имя */
+const urlParams = new URLSearchParams(window.location.search);
+const name = urlParams.get('name');
+if(name){
+  document.getElementById("guest").innerText = name + ", сиз чакырылгансыз!";
+}
+</script>
+
+</body>
+</html>
